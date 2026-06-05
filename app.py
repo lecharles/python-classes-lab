@@ -13,3 +13,6 @@ class Game:
 
 game_instance = Game()
 game_instance.play_game()
+
+# Debug check: inspect raw board state on the instance
+# print(game_instance.board)
