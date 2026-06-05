@@ -31,10 +31,20 @@ class Game:
     def render(self):
         self.print_board()
         self.print_message()
+
+    def get_move(self):
+        while True:
+            move = input(f"Enter a valid move (example: A1): ").lower()
+            if move in self.board and self.board[move] is None:
+                self.board[move] = self.turn
+                break
+            else:
+                print('Invalid move, try again.')
     
     def play_game(self):
         print('Shall we play a game?')
         self.render()
+        self.get_move()
 
 game_instance = Game()
 game_instance.play_game()
