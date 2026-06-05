@@ -40,6 +40,7 @@ class Game:
                 break
             else:
                 print('Invalid move, try again.')
+
     def check_for_winner(self):
         b = self.board
         winning_combos = [
@@ -57,6 +58,10 @@ class Game:
                 self.winner = self.turn
                 break
     
+    def check_for_tie(self):
+        if all(self.board.values()) and self.winner is None:
+            self.tie = True
+    
     def play_game(self):
         print('Shall we play a game?')
         self.render()
@@ -64,7 +69,13 @@ class Game:
         # self.board['a1'] = 'X'
         # self.board['b1'] = 'X'
         # self.board['c1'] = 'X'
+        self.board = {
+            'a1': 'X', 'b1': 'O', 'c1': 'X',
+            'a2': 'X', 'b2': 'O', 'c2': 'O',
+            'a3': 'O', 'b3': 'X', 'c3': 'X',
+        }
         self.check_for_winner()
+        self.check_for_tie()
 
 
 game_instance = Game()
@@ -73,4 +84,4 @@ game_instance.play_game()
 # Debug check: inspect raw board state on the instance
 print(game_instance.board)
 
-print('winner:', game_instance.winner)
+print('winner:', game_instance.winner, 'tie:', game_instance.tie)
