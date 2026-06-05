@@ -62,20 +62,27 @@ class Game:
         if all(self.board.values()) and self.winner is None:
             self.tie = True
     
+    def switch_turn(self):
+        self.turn = {'X': 'O', 'O': 'X'}[self.turn]
+    
     def play_game(self):
         print('Shall we play a game?')
+        while self.winner is None and self.tie is False:
+            self.render()
+            self.get_move()
+            # self.board['a1'] = 'X'
+            # self.board['b1'] = 'X'
+            # self.board['c1'] = 'X'
+            # self.board = {
+            #     'a1': 'X', 'b1': 'O', 'c1': 'X',
+            #     'a2': 'X', 'b2': 'O', 'c2': 'O',
+            #     'a3': 'O', 'b3': 'X', 'c3': 'X',
+            # }
+            self.check_for_winner()
+            self.check_for_tie()
+            if self.winner is None and self.tie is False:
+                self.switch_turn()
         self.render()
-        self.get_move()
-        # self.board['a1'] = 'X'
-        # self.board['b1'] = 'X'
-        # self.board['c1'] = 'X'
-        self.board = {
-            'a1': 'X', 'b1': 'O', 'c1': 'X',
-            'a2': 'X', 'b2': 'O', 'c2': 'O',
-            'a3': 'O', 'b3': 'X', 'c3': 'X',
-        }
-        self.check_for_winner()
-        self.check_for_tie()
 
 
 game_instance = Game()
@@ -84,4 +91,4 @@ game_instance.play_game()
 # Debug check: inspect raw board state on the instance
 print(game_instance.board)
 
-print('winner:', game_instance.winner, 'tie:', game_instance.tie)
+print('winner:', game_instance.winner, 'tie:', game_instance.tie, 'turn:', game_instance.turn)
