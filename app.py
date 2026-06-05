@@ -40,14 +40,37 @@ class Game:
                 break
             else:
                 print('Invalid move, try again.')
+    def check_for_winner(self):
+        b = self.board
+        winning_combos = [
+            ['a1', 'b1', 'c1'],
+            ['a2', 'b2', 'c2'],
+            ['a3', 'b3', 'c3'],
+            ['a1', 'a2', 'a3'],
+            ['b1', 'b2', 'b3'],
+            ['c1', 'c2', 'c3'],
+            ['a1', 'b2', 'c3'],
+            ['c1', 'b2', 'a3'],
+        ]
+        for combo in winning_combos:
+            if b[combo[0]] and b[combo[0]] == b[combo[1]] == b[combo[2]]:
+                self.winner = self.turn
+                break
     
     def play_game(self):
         print('Shall we play a game?')
         self.render()
         self.get_move()
+        # self.board['a1'] = 'X'
+        # self.board['b1'] = 'X'
+        # self.board['c1'] = 'X'
+        self.check_for_winner()
+
 
 game_instance = Game()
 game_instance.play_game()
 
 # Debug check: inspect raw board state on the instance
-# print(game_instance.board)
+print(game_instance.board)
+
+print('winner:', game_instance.winner)
